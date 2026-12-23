@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora do Empreendedor Local</title>
     <style>
-        /* Estilo visual limpo e adaptado para celular */
+        /* Estilo visual di site tb pra celular */
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #f0f4f8; color: #1e293b; margin: 0; padding: 15px; display: flex; justify-content: center; }
         .container { background: #ffffff; max-width: 500px; width: 100%; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); padding: 20px; }
@@ -13,12 +13,12 @@
         header h1 { font-size: 1.5rem; color: #0f766e; margin: 0 0 5px 0; }
         header p { font-size: 0.9rem; color: #64748b; margin: 0; }
        
-        /* Menu de Abas */
+        /* Menu  */
         .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 20px; }
         .tab-btn { background: #e2e8f0; border: none; padding: 12px 8px; border-radius: 10px; font-weight: bold; color: #334155; cursor: pointer; font-size: 0.85rem; transition: 0.2s; }
         .tab-btn.active { background: #0f766e; color: #ffffff; }
        
-        /* Conteúdo das Calculadoras */
+        /* Conteudo da calculadora */
         .tab-content { display: none; }
         .tab-content.active { display: block; }
         h2 { font-size: 1.2rem; color: #0f766e; margin-top: 0; }
@@ -33,23 +33,30 @@
         .btn-calc { width: 100%; background: #0f766e; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 5px; }
         .btn-calc:hover { background: #115e59; }
        
-        /* Caixa de Resultado */
+        /* Resultado */
         .resultado { margin-top: 20px; padding: 15px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; display: none; }
         .resultado.alerta { background: #fffbeb; border-color: #fde68a; }
         .resultado.erro { background: #fef2f2; border-color: #fecaca; }
         .res-destaque { font-size: 1.3rem; font-weight: bold; color: #065f46; margin: 5px 0; }
         footer { text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; font-size: 0.8rem; color: #64748b; }
+
+        /* Seção de Avaliação */
+        .avaliacao-box {margin-top: 25px;padding: 15px;background-color: #f8fafc;border: 1px solid #cbd5e1;border-radius: 12px;text-align: center;}
+        .avaliacao-box p {font-size: 0.9rem;color: #334155;margin: 0 0 12px 0;}
+        .btn-avaliar {display: inline-block;background-color: #ffffff;color: #0f766e;border: 2px solid #0f766e;padding: 10px 18px;border-radius: 8px;text-decoration: none;font-weight: bold;font-size: 0.9rem;transition: 0.2s;}
+        .btn-avaliar:hover {background-color: #0f766e;color: #ffffff;}
+
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>🧮 Calculadora do Empreendedor</h1>
+        <h1> Calculadora do Empreendedor</h1>
         <p>Ferramenta gratuita para organizar os números do seu negócio</p>
     </header>
 
-    <!-- Botões das 4 Abas -->
+    <!-- Botões das 4 -->
     <div class="tabs">
         <button class="tab-btn active" onclick="abrirAba('aba1', this)">1. Preço Ideal</button>
         <button class="tab-btn" onclick="abrirAba('aba2', this)">2. Meu Lucro</button>
@@ -57,9 +64,9 @@
         <button class="tab-btn" onclick="abrirAba('aba4', this)">4. Estoque</button>
     </div>
 
-    <!-- ABA 1: PRECIFICAÇÃO -->
+    <!-- PRECIFICAÇÃO -->
     <div id="aba1" class="tab-content active">
-        <h2>💰 Por quanto devo vender?</h2>
+        <h2> Por quanto devo vender?</h2>
         <p class="desc">Descubra o preço justo para cobrir seus gastos e sobrar dinheiro no bolso.</p>
 
         <div class="form-group">
@@ -86,7 +93,7 @@
 
         <div class="form-group">
             <label>5. Porcentagem de lucro desejada (%)</label>
-            <input type="number" id="lucroDesejado" placeholder="Ex: 50" value="30">
+            <input type="number" id="lucroDesejado" placeholder="Ex: 50" >
         </div>
 
         <button class="btn-calc" onclick="calcularPreco()">Calcular Preço Ideal</button>
@@ -94,9 +101,9 @@
         <div id="res1" class="resultado"></div>
     </div>
 
-    <!-- ABA 2: MARGEM DE LUCRO -->
+    <!-- MARgem DE LUCRO -->
     <div id="aba2" class="tab-content">
-        <h2>🔍 Meu preço atual dá lucro?</h2>
+        <h2> Meu preço atual dá lucro?</h2>
         <p class="desc">Coloque o preço que você cobra hoje e seus gastos separados para descobrir quanto realmente sobra no seu bolso.</p>
 
         <div class="form-group">
@@ -137,9 +144,9 @@
         <div id="res2" class="resultado"></div>
     </div>
 
-    <!-- ABA 3: PONTO DE EQUILÍBRIO -->
+    <!-- VENDAS QUE TEM Q FAZER NO MES  -->
     <div id="aba3" class="tab-content">
-        <h2>🎯 Meta mínima do mês</h2>
+        <h2> Meta mínima do mês</h2>
         <p class="desc">Descubra quantas vendas ou atendimentos você precisa fazer no mês só para pagar as contas e não ficar no prejuízo.</p>
 
         <div class="form-group">
@@ -159,9 +166,9 @@
         <div id="res3" class="resultado"></div>
     </div>
 
-    <!-- ABA 4: CONTROLE DE ESTOQUE -->
+    <!-- CONTROLE DO ESTOQUE E TEMPO -->
     <div id="aba4" class="tab-content">
-        <h2>📦 Alerta de compras</h2>
+        <h2> Alerta de compras</h2>
         <p class="desc">Saiba exatamente quando pedir mais material para não ficar sem produto na hora que o cliente quiser comprar.</p>
 
         <div class="form-group">
@@ -185,10 +192,22 @@
         <div id="res4" class="resultado"></div>
     </div>
 
-    <!-- RODAPÉ ACADÊMICO -->
+    <!-- AVALIAÇÃO -->
+    <div class="avaliacao-box">
+        <p><strong>Essa calculadora ajudou seu negócio?</strong><br>
+        Deixe sua opinião rápida para apoiar nosso projeto!</p>
+        <a href="https://forms.gle/pkbRN3kTSf6UVfhM6" target="_blank" rel="noopener noreferrer" class="btn-avaliar">
+             Avaliar a ferramenta
+        </a>
+    </div>
+
+
+
+
+    <!-- RODAPÉ  -->
     <footer>
-        <strong>Projeto de Extensão Universitária — UNINTER</strong><br>
-        Matemática Aplicada ao Microempreendedorismo Local • Juiz de Fora - MG
+        <strong>Projeto Extensionista — UNINTER</strong><br>
+        Tecnologia Aplicada à Inclusão Digital • Juiz de Fora - MG
     </footer>
 </div>
 <script>
@@ -201,7 +220,7 @@
         botaoClicado.classList.add('active');
     }
 
-    // --- LÓGICA ABA 1: PRECIFICAÇÃO ---
+    // --- CALCULO DA PRECIFICAÇÃO ---
     function calcularPreco() {
         const mat = parseFloat(document.getElementById('custoMaterial').value) || 0;
         const vHora = parseFloat(document.getElementById('valorHora').value) || 0;
@@ -216,7 +235,7 @@
         if (custoTotal <= 0) {
             caixaRes.className = 'resultado alerta';
             caixaRes.style.display = 'block';
-            caixaRes.innerHTML = '⚠️ Preencha pelo menos um valor de custo acima para calcular.';
+            caixaRes.innerHTML = ' Preencha pelo menos um valor de custo acima para calcular.';
             return;
         }
 
@@ -229,12 +248,12 @@
             <div>Preço Ideal de Venda:</div>
             <div class="res-destaque">R$ ${precoVenda.toFixed(2)}</div>
             <p style="margin: 8px 0 0 0; font-size: 0.9rem;">
-                📌 <strong>Resumo:</strong> Seu custo total é <strong>R$ ${custoTotal.toFixed(2)}</strong> (sendo R$ ${maoObraUnidade.toFixed(2)} do seu tempo). Vendendo por <strong>R$ ${precoVenda.toFixed(2)}</strong>, sobram <strong>R$ ${valorLucro.toFixed(2)}</strong> limpos no seu bolso por unidade.
+                 <strong>Resumo:</strong> Seu custo total é <strong>R$ ${custoTotal.toFixed(2)}</strong> (sendo R$ ${maoObraUnidade.toFixed(2)} do seu tempo). Vendendo por <strong>R$ ${precoVenda.toFixed(2)}</strong>, sobram <strong>R$ ${valorLucro.toFixed(2)}</strong> limpos no seu bolso por unidade.
             </p>
         `;
     }
 
-    // --- LÓGICA ABA 2: MARGEM DE LUCRO ---
+    // --- CALCULO DA MARGEM DE LUCRO ---
     function calcularMargem() {
         const preco = parseFloat(document.getElementById('precoAtual').value) || 0;
         const mat = parseFloat(document.getElementById('matAtual').value) || 0;
@@ -248,7 +267,7 @@
         if (preco <= 0) {
             caixaRes.className = 'resultado alerta';
             caixaRes.style.display = 'block';
-            caixaRes.innerHTML = '⚠️ Digite o preço que você cobra hoje do cliente.';
+            caixaRes.innerHTML = ' Digite o preço que você cobra hoje do cliente.';
             return;
         }
 
@@ -262,13 +281,13 @@
 
         if (lucroReais < 0) {
             caixaRes.className = 'resultado erro';
-            diagnostico = `🚨 <strong>Atenção! Você está tendo prejuízo.</strong> Seu custo total é de <strong>R$ ${custoTotal.toFixed(2)}</strong> e você está pagando <strong>R$ ${Math.abs(lucroReais).toFixed(2)}</strong> do próprio bolso a cada venda. Use a aba "1. Preço Ideal" para corrigir.`;
+            diagnostico = ` <strong>Atenção! Você está tendo prejuízo.</strong> Seu custo total é de <strong>R$ ${custoTotal.toFixed(2)}</strong> e você está pagando <strong>R$ ${Math.abs(lucroReais).toFixed(2)}</strong> do próprio bolso a cada venda. Use a aba "1. Preço Ideal" para corrigir.`;
         } else if (margemPerc < 15) {
             caixaRes.className = 'resultado alerta';
-            diagnostico = `⚠️ <strong>Lucro muito apertado.</strong> Seu custo total é de <strong>R$ ${custoTotal.toFixed(2)}</strong> e sobram apenas <strong>R$ ${lucroReais.toFixed(2)}</strong> (${margemPerc.toFixed(1)}%). Qualquer aumento nos materiais pode gerar prejuízo.`;
+            diagnostico = ` <strong>Lucro muito apertado.</strong> Seu custo total é de <strong>R$ ${custoTotal.toFixed(2)}</strong> e sobram apenas <strong>R$ ${lucroReais.toFixed(2)}</strong> (${margemPerc.toFixed(1)}%). Qualquer aumento nos materiais pode gerar prejuízo.`;
         } else {
             caixaRes.className = 'resultado';
-            diagnostico = `✅ <strong>Preço saudável!</strong> Descontando seu custo total de <strong>R$ ${custoTotal.toFixed(2)}</strong>, sobram <strong>R$ ${lucroReais.toFixed(2)}</strong> livres no seu bolso por venda (${margemPerc.toFixed(1)}% de margem).`;
+            diagnostico = ` <strong>Preço saudável!</strong> Descontando seu custo total de <strong>R$ ${custoTotal.toFixed(2)}</strong>, sobram <strong>R$ ${lucroReais.toFixed(2)}</strong> livres no seu bolso por venda (${margemPerc.toFixed(1)}% de margem).`;
         }
 
         caixaRes.style.display = 'block';
@@ -279,7 +298,7 @@
         `;
     }
 
-    // --- LÓGICA ABA 3: PONTO DE EQUILÍBRIO ---
+    // --- CALCULO DO PONTO DE EQUILÍBRIO ---
     function calcularEquilibrio() {
         const fixas = parseFloat(document.getElementById('contasFixas').value) || 0;
         const lucroUn = parseFloat(document.getElementById('lucroMedioUnidade').value) || 0;
@@ -288,7 +307,7 @@
         if (fixas <= 0 || lucroUn <= 0) {
             caixaRes.className = 'resultado alerta';
             caixaRes.style.display = 'block';
-            caixaRes.innerHTML = '⚠️ Preencha suas contas fixas e o lucro médio por venda.';
+            caixaRes.innerHTML = ' Preencha suas contas fixas e o lucro médio por venda.';
             return;
         }
 
@@ -301,12 +320,12 @@
             <div>Meta mínima para pagar todas as contas:</div>
             <div class="res-destaque">${qtdMinima} vendas / atendimentos no mês</div>
             <p style="margin: 8px 0 0 0; font-size: 0.9rem;">
-                📅 Isso dá cerca de <strong>${porSemana} vendas por semana</strong>. A partir da venda número <strong>${qtdMinima + 1}</strong>, todo o lucro já é ganho real para você!
+                 Isso dá cerca de <strong>${porSemana} vendas por semana</strong>. A partir da venda número <strong>${qtdMinima + 1}</strong>, todo o lucro já é ganho real para você!
             </p>
         `;
     }
 
-    // --- LÓGICA ABA 4: ESTOQUE ---
+    // --- CALCULO ESTOQUE ---
     function calcularEstoque() {
         const atual = parseFloat(document.getElementById('estoqueAtual').value) || 0;
         const uso = parseFloat(document.getElementById('usoDiario').value) || 0;
@@ -316,7 +335,7 @@
         if (atual <= 0 || uso <= 0) {
             caixaRes.className = 'resultado alerta';
             caixaRes.style.display = 'block';
-            caixaRes.innerHTML = '⚠️ Informe a quantidade atual e quanto você usa por dia.';
+            caixaRes.innerHTML = ' Informe a quantidade atual e quanto você usa por dia.';
             return;
         }
 
@@ -328,13 +347,13 @@
         if (entrega > diasDuracao) {
             const diasSemMercadoria = entrega - diasDuracao;
             caixaRes.className = 'resultado erro';
-            aviso = `🚨 <strong>Atenção! Você vai ficar ${diasSemMercadoria} dia(s) sem mercadoria.</strong> Seu estoque dura apenas <strong>${diasDuracao} dia(s)</strong>, mas o fornecedor demora <strong>${entrega} dia(s)</strong> para entregar. Faça o pedido imediatamente!`;
+            aviso = ` <strong>Atenção! Você vai ficar ${diasSemMercadoria} dia(s) sem mercadoria.</strong> Seu estoque dura apenas <strong>${diasDuracao} dia(s)</strong>, mas o fornecedor demora <strong>${entrega} dia(s)</strong> para entregar. Faça o pedido imediatamente!`;
         } else if (diasParaPedir === 0) {
             caixaRes.className = 'resultado alerta';
-            aviso = `⚠️ <strong>Peça hoje mesmo!</strong> Seu estoque dura exatamente <strong>${diasDuracao} dia(s)</strong>, que é o tempo que o fornecedor leva para entregar.`;
+            aviso = ` <strong>Peça hoje mesmo!</strong> Seu estoque dura exatamente <strong>${diasDuracao} dia(s)</strong>, que é o tempo que o fornecedor leva para entregar.`;
         } else {
             caixaRes.className = 'resultado';
-            aviso = `📅 Seu estoque dura <strong>${diasDuracao} dias</strong>. Faça o próximo pedido daqui a <strong>${diasParaPedir} dia(s)</strong> (ou quando restarem <strong>${pontoPedidoUnidades} unidades</strong>).`;
+            aviso = ` Seu estoque dura <strong>${diasDuracao} dias</strong>. Faça o próximo pedido daqui a <strong>${diasParaPedir} dia(s)</strong> (ou quando restarem <strong>${pontoPedidoUnidades} unidades</strong>).`;
         }
 
         caixaRes.style.display = 'block';
